@@ -1,0 +1,4 @@
+account_id,conid,sec_type,symbol,currency,quantity,multiplier
+SIM-001,1001,STK,ALPHA,USD,10,1
+SIM-001,1002,STK,BETA,USD,-2,1
+SIM-001,1003,STK,GAMMA,HKD,50,1

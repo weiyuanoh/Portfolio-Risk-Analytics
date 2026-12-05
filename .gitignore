@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Private local portfolio snapshots and local tooling
+/local_data/
+/.uv-cache/
+.env
+.env.*

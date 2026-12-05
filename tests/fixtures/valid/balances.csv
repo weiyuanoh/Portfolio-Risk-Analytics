@@ -1,0 +1,4 @@
+account_id,currency,balance_type,value
+SIM-001,USD,NetLiquidation,10000
+SIM-001,USD,CashBalance,9000
+SIM-001,HKD,CashBalance,-300

@@ -1,0 +1,4 @@
+conid,sec_type,symbol,currency,multiplier
+1001,STK,ALPHA,USD,1
+1002,STK,BETA,USD,1
+1003,STK,GAMMA,HKD,1

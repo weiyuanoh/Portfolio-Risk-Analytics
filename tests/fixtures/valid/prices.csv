@@ -1,0 +1,4 @@
+conid,price,currency,price_type,market_date,observed_at_utc,is_final_bar
+1001,120.25,USD,CLOSE,2026-12-04,2026-12-04T21:05:00Z,true
+1002,45.50,USD,CLOSE,2026-12-04,2026-12-04T21:05:00Z,true
+1003,72.30,HKD,CLOSE,2026-12-04,2026-12-04T08:10:00Z,true
