@@ -220,5 +220,6 @@ __marimo__/
 # Private local portfolio snapshots and local tooling
 /local_data/
 /.uv-cache/
+/.uv-python/
 .env
 .env.*

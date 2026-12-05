@@ -12,19 +12,25 @@ Telegram reporting, and AI orchestration are later checkpoints.
 
 ## CP1 quick start
 
-Requires Python 3.12+; the implementation uses only the standard library.
-From the repository root, set `PYTHONPATH=src` for the commands below.
+Install `uv` if it is not already available. The project pins Python 3.12.12
+in `.python-version` and has no third-party packages yet. From the repository
+root in Windows PowerShell, create the local interpreter and environment:
 
-```text
-python -m portfolio_risk.data validate tests/fixtures/valid
-python -m portfolio_risk.data publish tests/fixtures/valid --store local_data
-python -m portfolio_risk.data list --store local_data
-python -m portfolio_risk.data show demo-2026-12-04 --store local_data --positions-only
-python -m unittest discover -s tests -v
+```powershell
+$env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
+$env:UV_PYTHON_INSTALL_DIR = Join-Path $PWD '.uv-python'
+uv python install 3.12.12
+uv venv --python 3.12.12 .venv
+$env:PYTHONPATH = 'src'
+.\.venv\Scripts\python.exe -m portfolio_risk.data validate tests/fixtures/valid
+.\.venv\Scripts\python.exe -m portfolio_risk.data publish tests/fixtures/valid --store local_data
+.\.venv\Scripts\python.exe -m portfolio_risk.data list --store local_data
+.\.venv\Scripts\python.exe -m portfolio_risk.data show demo-2026-12-04 --store local_data --positions-only
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-For Windows PowerShell, first run `$env:PYTHONPATH = 'src'`. `local_data/` is
-ignored by Git. The tracked example is synthetic and must never be replaced
+The interpreter, environment, cache, and `local_data/` are ignored by Git.
+The tracked example is synthetic and must never be replaced
 with an account export. Publication creates `local_data/snapshots/<snapshot_id>`
 and refuses to overwrite an existing ID. Validation outputs `complete`,
 `degraded`, or `failed`. Publishing a failed source exits with code 2.

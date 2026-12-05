@@ -7,6 +7,7 @@ import json
 import shutil
 import tempfile
 import unittest
+import uuid
 from pathlib import Path
 
 from portfolio_risk.data import SnapshotError, SnapshotValidationError, inspect_snapshot, list_snapshots, publish_snapshot, validate_source
@@ -16,10 +17,13 @@ FIXTURE = Path(__file__).parent / "fixtures" / "valid"
 
 class SnapshotTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
-        self.source = Path(self.temp.name) / "incoming"
-        self.store = Path(self.temp.name) / "store"
+        # Python 3.12's mode-0700 temp directories can be inaccessible in
+        # managed Windows sessions; a normal test directory works.
+        temp_root = Path(tempfile.gettempdir()) / f"portfolio-risk-test-{uuid.uuid4().hex}"
+        temp_root.mkdir()
+        self.addCleanup(shutil.rmtree, temp_root)
+        self.source = temp_root / "incoming"
+        self.store = temp_root / "store"
         shutil.copytree(FIXTURE, self.source)
 
     def edit_rows(self, filename: str, change) -> None:
