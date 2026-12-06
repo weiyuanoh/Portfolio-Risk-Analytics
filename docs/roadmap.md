@@ -35,16 +35,46 @@ credentials or cloud service are required.
 
 ### CP2 — Read-only IBKR collection
 
-Adapt current positions and balances, contract metadata, market prices and FX
-to CP1. Store dated snapshots without overwriting a prior accepted run.
-Distinguish account observation time from each exchange's completed market bar.
-Reconcile a recorded run against the account view, with timing differences
-explained. Test missing entitlements and incomplete requests.
+Use Flex Web Service as the primary, unattended source of completed
+US-trading-day positions, balances, contract identity, statement marks and FX.
+One live trial confirmed reporting access on this IBKR Lite account; IBKR's
+trading API remains unavailable on Lite. Compare a Flex report with a manual TWS or Client
+Portal account view for the same trading date, including a day with a trade
+after the US open. Measure when the report becomes
+available in SGT; start polling around 10:00 SGT, but never publish an older
+report as if it covered the latest US session. The eventual scheduler needs a
+host, securely stored token, bounded retries, a reporting-date check and an
+explicit late/missing outcome. The token needs periodic manual renewal.
 
-**Done when:** two consecutive runs are identifiable and replayable, and a
-failed pull cannot be presented as a fresh morning report. IBKR's trading API
-does not supply a historical position series; preserving our own snapshots is
-therefore part of the data design.
+Preserve the source as a versioned date-level daily view without
+overwriting an accepted run. A Flex report date alone does not establish the
+exact UTC account observation time required by CP1, so do not publish it as
+CP1 schema 1. Keep statement marks and FX date-level until actual observation
+times are available. Test missing fields,
+unsupported instruments, incomplete reports and mismatched cash/NAV. TWS or
+IB Gateway is not a Lite workaround. If Flex is unavailable on this account,
+seek IBKR support clarification or reconsider the account plan. See
+[IBKR access options](ibkr-access-options.md) and the
+[setup runbook](cp2-flex-runbook.md).
+
+**Implemented so far:** a standard-library two-step Flex client, bounded
+polling, date/account checks, token-safe statuses, immutable raw archive,
+and an internally reconciled date-level mapper. The 2026-12-04 live report
+contained two execution rows in the statement's 09:30–10:30 time range;
+cash, five stock positions, NAV components and FX reconcile internally.
+The one-attempt runner logs safe states, and the Task Scheduler job is registered
+as LocalService on this PC. A manual Sunday run returned `0x0` with the service
+SID and the expected `no_us_weekday_target` state. A scheduled live pull,
+after-sign-out observation, independent account comparison and measured
+next-day availability are still pending. The PC is expected to be off at the
+scheduled time and VPS deployment is deferred, so this is a best-effort local
+pilot, not a reliable daily service. See the [daily contract](flex-daily-contract.md).
+
+**Done when:** two consecutive completed US-day runs are identifiable and
+replayable; the after-open trade appears in the appropriate dated view;
+an unattended scheduled collection succeeds without daily login; and a late,
+failed, expired-token or incomplete pull cannot be presented as the fresh daily
+report. Retain our own snapshots regardless of source.
 
 ### CP3 — Position and benchmark exposures
 

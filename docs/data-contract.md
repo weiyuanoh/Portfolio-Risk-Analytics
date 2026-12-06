@@ -50,3 +50,17 @@ manifest and read verification. Credentials, account exports, raw statements,
 and real snapshots stay outside Git. The source snapshot is an account
 observation; it is **not** a historical point-in-time reconstruction of earlier
 holdings.
+
+## CP2 Flex boundary
+
+`local_data/flex_reports/<report_date>/<hash>-<query_fingerprint>/` holds exact
+raw Flex XML and a checksum manifest. Its `raw_unmapped` state is not a CP1
+quality state and must not be displayed as a portfolio snapshot. A statement
+report date is not an exact UTC observation timestamp for positions, marks or
+FX; retrieval time is not a substitute. A versioned mapping contract must
+define date-level semantics and validate actual Flex fields before a report
+can be published through the snapshot workflow.
+
+The separate [CP2 date-level contract](flex-daily-contract.md) now maps one
+live one-day Flex statement without assigning invented UTC observation times.
+It does not alter or publish through CP1 schema 1.
